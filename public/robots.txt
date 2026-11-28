@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sustituye USUARIO por la cuenta de GitHub antes de publicar.
+Sitemap: https://USUARIO.github.io/Tarifas-webs/sitemap.xml

@@ -1,0 +1,17 @@
+:root {
+  --paper: #f8f9fb;
+  --white: #ffffff;
+  --ink: #17191d;
+  --muted: #3e4654;
+  --silver: #737985;
+  --blue: #4263eb;
+  --blue-press: #2a43c2;
+  --lime: #c5f36b;
+  --line: #e7e9ee;
+  --header: 4.5rem;
+  --max: 74rem;
+  --font: 'Manrope', 'Segoe UI', sans-serif;
+  --display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --shadow: 0 18px 50px rgba(23, 25, 29, 0.06);
+  color-scheme: light;
+}

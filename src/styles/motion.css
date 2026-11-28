@@ -1,0 +1,7 @@
+/* El movimiento real está en global.css y se anula con prefers-reduced-motion. */
+.choice,
+.btn,
+.faq-item button,
+.site-nav a {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
