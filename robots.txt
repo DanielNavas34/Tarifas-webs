@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielnavas34.github.io/Tarifas-webs/sitemap.xml
