@@ -3,7 +3,7 @@ export const site: {
   description: string
   locale: string
   repoName: string
-  /** Origen público, sin barra final. Vacío hasta conocer la cuenta de GitHub. */
+  /** Origen público, sin barra final. */
   origin: string
 } = {
   title: 'Daniel Navas — Páginas web, aplicaciones y automatización',
@@ -11,7 +11,7 @@ export const site: {
     'Diseño y desarrollo de páginas web, aplicaciones y soluciones digitales. Consulta tarifas orientativas y diseña un presupuesto a medida con Daniel Navas.',
   locale: 'es_ES',
   repoName: 'Tarifas-webs',
-  origin: '',
+  origin: 'https://danielnavas34.github.io',
 }
 
 export function canonicalUrl(): string | null {

@@ -20,6 +20,7 @@ const STORAGE_KEY = 'dn-quote-config'
 interface Persisted {
   selection: Selection
   quoteId: string
+  closedQuoteId: string | null
   notice: string | null
 }
 
@@ -48,8 +49,15 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   const value: QuoteValue = {
     selection: persisted.selection,
     quoteId: persisted.quoteId,
+    closedQuoteId: persisted.closedQuoteId,
     notice: persisted.notice,
     clearNotice: () => setPersisted((current) => ({ ...current, notice: null })),
+    beginNextQuote: () =>
+      setPersisted((current) => ({
+        ...current,
+        closedQuoteId: current.quoteId,
+        quoteId: createQuoteId(),
+      })),
     lines,
     breakdown,
     draft: { ...draft, projectType: persisted.selection.projectType },
@@ -73,7 +81,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
 }
 
 function loadPersisted(): Persisted {
-  const fallback = { selection: emptySelection(), quoteId: createQuoteId(), notice: null }
+  const fallback = { selection: emptySelection(), quoteId: createQuoteId(), closedQuoteId: null, notice: null }
   if (typeof sessionStorage === 'undefined') return fallback
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY)
@@ -83,7 +91,7 @@ function loadPersisted(): Persisted {
       typeof parsed.quoteId === 'string' && /^DN-\d{8}-[A-Z0-9]{4}$/.test(parsed.quoteId)
         ? parsed.quoteId
         : fallback.quoteId
-    return { selection: sanitizeSelection(parsed.selection), quoteId, notice: null }
+    return { selection: sanitizeSelection(parsed.selection), quoteId, closedQuoteId: null, notice: null }
   } catch {
     return fallback
   }

@@ -4,7 +4,8 @@ import { Breakdown } from '../quote/Breakdown'
 import { DownloadPdfButton } from '../quote/DownloadPdfButton'
 
 export function StepSummary({ onEdit }: { onEdit: (step: number) => void }) {
-  const { selection, lines, breakdown, draft, setDraft, toggleFeature, toggleOptional, setMaintenance } = useQuote()
+  const { selection, lines, breakdown, draft, setDraft, toggleFeature, toggleOptional, setMaintenance, quoteId, closedQuoteId } =
+    useQuote()
   const locked = new Set(selection.serviceId ? (catalog.includes[selection.serviceId] ?? []) : [])
   const service = lines.find((line) => line.kind === 'service')
   const features = lines.filter((line) => line.kind === 'feature')
@@ -63,6 +64,12 @@ export function StepSummary({ onEdit }: { onEdit: (step: number) => void }) {
         ))}
       </ul>
       <Breakdown breakdown={breakdown} />
+      <p className="rate-note">Referencia de este presupuesto: {quoteId}</p>
+      {closedQuoteId ? (
+        <p className="fine">
+          El documento anterior quedó con {closedQuoteId}. {quoteId} es la referencia del siguiente presupuesto.
+        </p>
+      ) : null}
       <label className="field">
         <span>Observaciones</span>
         <textarea

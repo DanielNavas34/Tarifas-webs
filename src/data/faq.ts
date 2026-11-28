@@ -1,3 +1,5 @@
+import { contactEmail } from '../config/contact'
+
 export const faqItems = [
   {
     id: 'orientativos',
@@ -21,7 +23,7 @@ export const faqItems = [
     id: 'solicitud',
     question: '¿Cómo envío la solicitud?',
     answer:
-      'Desde tu propio correo. La web prepara el mensaje y el PDF, pero no lo envía ni lo guarda. Tienes que revisarlo, adjuntar el PDF si quieres y pulsar enviar en tu aplicación de correo.',
+      `Desde tu propio correo, dirigido a ${contactEmail}. La web prepara el mensaje y el PDF, pero no lo envía ni lo guarda. Tienes que revisarlo, adjuntar el PDF si quieres y pulsar enviar en tu aplicación de correo.`,
   },
   {
     id: 'datos',

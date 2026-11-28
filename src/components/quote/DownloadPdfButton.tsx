@@ -24,6 +24,7 @@ export function DownloadPdfButton() {
           dateLabel: new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(new Date()),
         }),
       )
+      quote.beginNextQuote()
     } catch {
       setError('No se ha podido generar el PDF en este navegador.')
     } finally {

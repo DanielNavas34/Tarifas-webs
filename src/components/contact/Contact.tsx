@@ -40,6 +40,7 @@ export function Contact() {
     setHref(mail.href)
     setTruncated(mail.truncated)
     window.location.href = mail.href
+    quote.beginNextQuote()
   }
 
   return (
@@ -54,7 +55,7 @@ export function Contact() {
           <p>
             {ready ? (
               <>
-                Destino configurado: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+                Las solicitudes se preparan para <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
               </>
             ) : (
               'La dirección de contacto todavía no está configurada. El correo se activará cuando se indique en la configuración del sitio.'
@@ -64,6 +65,12 @@ export function Contact() {
             Referencia {quote.quoteId}. Proyecto: {projectTypeName(quote.selection.projectType)}. Servicio:{' '}
             {service?.label ?? 'sin elegir'}.
           </p>
+          {quote.closedQuoteId ? (
+            <p className="fine">
+              El documento anterior quedó con {quote.closedQuoteId}. {quote.quoteId} es la referencia del siguiente
+              presupuesto.
+            </p>
+          ) : null}
           <p className="fine">{EMAIL_NOT_SENT_NOTICE}</p>
         </div>
         <form

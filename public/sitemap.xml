@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Sustituye USUARIO por la cuenta de GitHub. La dirección también se documenta en src/config/site.ts. -->
   <url>
-    <loc>https://USUARIO.github.io/Tarifas-webs/</loc>
+    <loc>https://danielnavas34.github.io/Tarifas-webs/</loc>
   </url>
 </urlset>

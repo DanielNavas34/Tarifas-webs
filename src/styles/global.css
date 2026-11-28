@@ -169,10 +169,20 @@ h1 {
 }
 
 .mark {
-  background: var(--lime);
   color: var(--ink);
-  box-decoration-break: clone;
   padding: 0 0.08em;
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0 100%;
+  box-decoration-break: clone;
+  animation: draw-mark 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes draw-mark {
+  to {
+    background-size: 100% 100%;
+  }
 }
 
 .lede,
@@ -775,6 +785,10 @@ textarea {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .mark {
+    background-size: 100% 100%;
   }
 }
 

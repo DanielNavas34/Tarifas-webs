@@ -5,7 +5,9 @@ import type { RequestDraft } from '../validation/request-form'
 export interface QuoteValue {
   selection: Selection
   quoteId: string
+  closedQuoteId: string | null
   notice: string | null
+  beginNextQuote: () => void
   clearNotice: () => void
   lines: QuoteLineInput[]
   breakdown: QuoteBreakdown

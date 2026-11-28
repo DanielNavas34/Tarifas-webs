@@ -41,7 +41,7 @@ Los tratamientos están en [`src/config/tax.ts`](src/config/tax.ts). `iva_genera
 
 ## Correo de contacto
 
-Edita `contactEmail` en [`src/config/contact.ts`](src/config/contact.ts). Si queda vacío, el botón de preparar el correo permanece desactivado.
+El destinatario actual es `danielnavas711900@gmail.com`, en `contactEmail` de [`src/config/contact.ts`](src/config/contact.ts). Si ese valor se deja vacío, el botón de preparar el correo permanece desactivado.
 
 La web no envía el mensaje. Abre un `mailto` para que la persona lo revise, adjunte el PDF y lo envíe desde su correo. La interfaz lo dice con claridad.
 
@@ -53,10 +53,9 @@ Hoy la solicitud no sale del navegador. Una versión posterior puede sustituir [
 
 1. Crea un repositorio público llamado `Tarifas-webs` (o cambia la ruta base).
 2. En [`vite.config.ts`](vite.config.ts), la base de producción es `/Tarifas-webs/`. Si el repositorio tiene otro nombre, actualízala.
-3. En [`src/config/site.ts`](src/config/site.ts), escribe `origin` con la cuenta real, por ejemplo `https://usuario.github.io`, sin barra final.
-4. Sustituye `USUARIO` en [`public/robots.txt`](public/robots.txt) y [`public/sitemap.xml`](public/sitemap.xml).
-5. Sube la rama `main`. El workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) ejecuta tests, construye con `GITHUB_PAGES=true` y publica la carpeta `dist` en la rama `gh-pages`.
-6. En el repositorio: Settings → Pages → rama `gh-pages`, carpeta `/ (root)`.
+3. El origen público ya es `https://danielnavas34.github.io`, en [`src/config/site.ts`](src/config/site.ts). El mapa del sitio y `robots.txt` apuntan a `https://danielnavas34.github.io/Tarifas-webs/`.
+4. Sube la rama `main`. El workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) ejecuta tests, construye con `GITHUB_PAGES=true` y publica la carpeta `dist` en la rama `gh-pages`.
+5. En el repositorio: Settings → Pages → rama `gh-pages`, carpeta `/ (root)`.
 
 En local, `npm run dev` y `npm run build` usan la base `/`.
 
